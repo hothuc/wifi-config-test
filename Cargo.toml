@@ -1,0 +1,18 @@
+[package]
+name = "wifi-config-test"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = ["std"]
+std = []
+esp32 = ["esp-idf-svc", "esp-idf-hal", "esp-idf-sys", "anyhow"]
+
+[dependencies]
+log = "0.4"
+
+# Các dependency chỉ dùng cho ESP32, bật khi dùng feature esp32
+esp-idf-svc = { version = "0.51", optional = true, features = ["critical-section", "embassy-time-driver", "embassy-sync"] }
+esp-idf-hal = { version = "0.45", optional = true }
+esp-idf-sys = { version = "0.36", optional = true }
+anyhow = { version = "1", optional = true }
